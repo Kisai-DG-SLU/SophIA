@@ -39,22 +39,22 @@ custom_i18n: ingenierie
 │                                     ▼                                      │
 │               +--------------------------------------------+               │
 │               |                2. Dashboard                |               │
-│               |         identité unique (Keycloak)         |               │
+│               |   identité unique (Keycloak) · interface   |               │
 │               +---------------------+----------------------+               │
 │                                     │                                      │
-│               +---------------------+----------------------+               │
-│               |          3. Répartiteur à règles           |               │
-│               |      Temporal · RabbitMQ · validation      |               │
-│               +---------------------+----------------------+               │
-│                                     │                                      │
-│      ┌─────────────────┬────────────┴────────────┬─────────────┐           │
-│      ▼                 ▼                         ▼             ▼           │
-│   4. Mémoire        5. Panthéon               6. Services   7. Outils      │
-│      RAG 5D            agentique                bureautique,  MCP,         │
-│                                                 messagerie,   sas web      │
-│                                                 visio                      │
+│       ┌───────────────┬─────────────┴───────┬──────────────────┐           │
+│       ▼               ▼                     ▼                  ▼           │
+│   6. Services      7. Outils           4. Mémoire       3. Répartiteur     │
+│   bureautique,     MCP,                RAG 5D              à règles        │
+│   messagerie,      sas web                          Temporal · RabbitMQ    │
+│   visio                                                     validation     │
+│                                                                │           │
+│                                                                ▼           │
+│                                                          5. Panthéon       │
+│                                                           agentique        │
 │                                                                            │
-│       Routeur LiteLLM ──► inférence locale (GPU) · modèles distants        │
+│   Mémoire et routeur LiteLLM, partagés par le dashboard et les agents :    │
+│   inférence locale ; un modèle distant n'est qu'une dérogation de dév.     │
 └────────────────────────────────────────────────────────────────────────────┘
 </pre>
 </div>
@@ -71,22 +71,22 @@ custom_i18n: ingenierie
 │                                     ▼                                      │
 │               +--------------------------------------------+               │
 │               |                2. Dashboard                |               │
-│               |         single identity (Keycloak)         |               │
+│               |    single identity (Keycloak) · interface  |               │
 │               +---------------------+----------------------+               │
 │                                     │                                      │
-│               +---------------------+----------------------+               │
-│               |          3. Rule-based dispatcher          |               │
-│               |       Temporal · RabbitMQ · approval       |               │
-│               +---------------------+----------------------+               │
-│                                     │                                      │
-│      ┌─────────────────┬────────────┴────────────┬─────────────┐           │
-│      ▼                 ▼                         ▼             ▼           │
-│   4. Memory         5. Agentic                6. Services   7. Tools       │
-│      5D RAG            Pantheon                 office suite  MCP,         │
-│                                                 messaging,    web airlock  │
-│                                                 video                      │
+│       ┌───────────────┬─────────────┴───────┬──────────────────┐           │
+│       ▼               ▼                     ▼                  ▼           │
+│   6. Services      7. Tools            4. Memory        3. Rule-based      │
+│   office suite,    MCP,                5D RAG              dispatcher      │
+│   messaging,       web airlock                        Temporal · RabbitMQ  │
+│   video                                                      approval      │
+│                                                                │           │
+│                                                                ▼           │
+│                                                           5. Agentic       │
+│                                                            Pantheon        │
 │                                                                            │
-│          LiteLLM router ──► local inference (GPU) · remote models          │
+│   Memory and LiteLLM router, shared by the dashboard and the agents:       │
+│   local inference; a remote model is only a development exception.         │
 └────────────────────────────────────────────────────────────────────────────┘
 </pre>
 </div>
