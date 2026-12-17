@@ -27,7 +27,7 @@
           eyebrow: "L'IA est devenue une infrastructure", 
           h1: "Industrialisez l'IA sans exposer votre propriété intellectuelle.", 
           titleLine: "SophIA est une plateforme d'IA agentique open source que l'organisation héberge, gouverne et audite elle-même. La sécurité vient de l'architecture, pas du modèle.", 
-          description: "Le code orchestre, le modèle réfléchit, les règles décident. Chaque demande passe par un répartiteur qui décide sans modèle ; les modèles tournent en local, derrière un routeur qui accepte n'importe quel modèle (Mistral, Llama, Qwen, Gemma…). Ce n'est pas un produit clé en main : c'est une architecture de référence, une recette reproductible.", 
+          description: "Le code orchestre, le modèle réfléchit, les règles décident. L'interface répond aux demandes simples par des outils, les délégations passent par un répartiteur qui décide sans modèle ; les modèles tournent en local, derrière un routeur qui accepte n'importe quel modèle (Mistral, Llama, Qwen, Gemma…). Ce n'est pas un produit clé en main : c'est une architecture de référence, une recette reproductible.", 
           note: "Multi-agents sans dépendance cloud. Pensé pour la production de niveau industriel, déployé sur votre infrastructure critique.", 
           viewArchitecture: "Découvrir l'architecture", 
           contact: "Parler de votre projet", 
@@ -56,9 +56,9 @@
           more: "Voir l'ingénierie →",
           dashboard: { title: "Dashboard", text: "Une seule application, adaptable à la demande : on parle à l'assistante, les applications s'ouvrent au centre selon le rôle, « Demander à Sophia » dans chacune ; l'architecture prévoit que Sophia y développe elle-même de nouvelles vues." },
           identity: { title: "Identité", text: "SSO pour toutes les interfaces, rôles et niveaux de confidentialité ; le modèle est imposé par le serveur selon le rôle." },
-          inference: { title: "Inférence locale", text: "Texte et vision sur le GPU du serveur, voix et images sur CPU, sans accès réseau." },
+          inference: { title: "Inférence locale", text: "Texte et vision sur la carte graphique du serveur, en partie calculés par le CPU ; voix et images sur CPU, sans accès réseau." },
           dispatcher: { title: "Répartiteur", text: "Point d'entrée unique des délégations : règles sans modèle, workflows durables (Temporal), événements (RabbitMQ), validation humaine." },
-          memory: { title: "Mémoire versionnée", text: "RAG 5D : vectoriel, relationnel, versionné dans Git, structurel, graphe ; chaque fait relié à sa source." },
+          memory: { title: "Mémoire versionnée", text: "RAG 5D : vectoriel, relationnel, versionné dans Git, structurel, graphe ; chaque fait relié à sa source. En reprise : service et stockage en service, ingestion et graphe à reconstruire." },
           services: { title: "Bureautique, messagerie, visio", text: "Fichiers privés et édition en ligne, chat et visio par le navigateur, joignables par le VPN seulement ; l'assistante lit un document ou écrit un message au nom de la personne, après confirmation." }
         },
         posture: {
@@ -84,7 +84,7 @@
           eyebrow: "AI is the new infrastructure", 
           h1: "Industrialize AI without exposing your intellectual property.", 
           titleLine: "SophIA is an open-source agentic AI platform that the organization hosts, governs and audits itself. Security comes from the architecture, not from the model.", 
-          description: "Code orchestrates, the model thinks, rules decide. Every request goes through a dispatcher that decides without a model; models run locally, behind a router that accepts any model (Mistral, Llama, Qwen, Gemma…). Not a turnkey product: a reference architecture, a reproducible recipe.", 
+          description: "Code orchestrates, the model thinks, rules decide. The interface answers simple requests with tools, delegations go through a dispatcher that decides without a model; models run locally, behind a router that accepts any model (Mistral, Llama, Qwen, Gemma…). Not a turnkey product: a reference architecture, a reproducible recipe.", 
           note: "Multi-agent without cloud dependency. Designed for industrial-grade production, deployed on your critical infrastructure.", 
           viewArchitecture: "Discover the architecture", 
           contact: "Discuss your project", 
@@ -113,9 +113,9 @@
           more: "See the engineering →",
           dashboard: { title: "Dashboard", text: "One application, adaptable on demand: talk to the assistant, applications open in the centre according to role, \"Ask Sophia\" in each; the architecture provides for Sophia building new views herself." },
           identity: { title: "Identity", text: "SSO for every interface, roles and confidentiality levels; the model is enforced server-side by role." },
-          inference: { title: "Local inference", text: "Text and vision on the server's GPU, voice and images on CPU, with no network access." },
+          inference: { title: "Local inference", text: "Text and vision on the server's GPU, partly computed on CPU; voice and images on CPU, with no network access." },
           dispatcher: { title: "Dispatcher", text: "Single entry point for delegations: model-free rules, durable workflows (Temporal), events (RabbitMQ), human approval." },
-          memory: { title: "Versioned memory", text: "5D RAG: vector, relational, Git-versioned, structural, graph; every fact traced to its source." },
+          memory: { title: "Versioned memory", text: "5D RAG: vector, relational, Git-versioned, structural, graph; every fact traced to its source. Being rebuilt: service and storage in service, ingestion and graph to be rebuilt." },
           services: { title: "Office, messaging, video", text: "Private files and online editing, chat and video in the browser, reachable through the VPN only; the assistant reads a document or writes a message on the person's behalf, after confirmation." }
         },
         posture: {

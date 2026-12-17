@@ -100,18 +100,18 @@ custom_i18n: ingenierie
       <div class="container">
         <h2 data-i18n="eng.infraTitle">1. Fondations : Matériel & Orchestration</h2>
         <p class="section-intro" data-i18n="eng.infraIntro">
-          La première couche garantit l'isolation physique et logique des processus. Le cloud public n'est envisagé que comme ressource de débordement, l'autonomie reposant sur le matériel.
+          La première couche garantit l'isolation physique et logique des processus. La cible est une inférence entièrement locale : un modèle distant n'est qu'une dérogation de développement, choisie par routage, jamais une dépendance.
         </p>
 
         <div class="grid-2">
           <article class="card card-tech">
             <h3 data-i18n="eng.hardwareTitle">Le socle matériel (Compute)</h3>
-            <p data-i18n="eng.hardwareDesc">L'implémentation de référence s'appuie sur un serveur physique avec un GPU d'inférence. Cette base est transposable sur n'importe quel hyperviseur ou cloud privé répondant aux exigences de souveraineté de l'entreprise.</p>
+            <p data-i18n="eng.hardwareDesc">L'implémentation de référence s'appuie sur un serveur physique : aujourd'hui une carte graphique de 16 Go, les experts du modèle calculés en partie par le CPU ; la cible en compte trois, deux pour le modèle de langage réparti par couches, une pour la perception, l'embedding et les petits modèles. Cette base est transposable sur n'importe quel hyperviseur ou cloud privé répondant aux exigences de souveraineté de l'entreprise.</p>
           </article>
 
           <article class="card card-tech">
             <h3 data-i18n="eng.k8sTitle">L'Orchestration (Kubernetes / OKD)</h3>
-            <p data-i18n="eng.k8sDesc">L'intégralité du système est conteneurisée. J'utilise OKD (OpenShift) pour sa robustesse réseau, remplaçable par un K8s standard. Un namespace par zone, refus par défaut en entrée et en sortie ; inférence, compétences et mémoire sans accès Internet, acquisition web isolée dans un sas.</p>
+            <p data-i18n="eng.k8sDesc">L'intégralité du système est conteneurisée. J'utilise OKD (OpenShift) pour sa robustesse réseau, remplaçable par un K8s standard. Un namespace par zone, refus par défaut en entrée, sorties bornées par application et, dans les zones sensibles, par un pare-feu de sortie ; inférence, compétences et mémoire sans accès Internet, acquisition web isolée dans un sas.</p>
           </article>
         </div>
       </div>
@@ -153,7 +153,7 @@ custom_i18n: ingenierie
 
           <article class="card card-tech">
             <h3 data-i18n="eng.inferenceTitle">Inférence Locale Spécialisée</h3>
-            <p data-i18n="eng.inferenceDesc">Texte et vision sur le GPU (llama.cpp), voix et images sur CPU, sans accès réseau ; vLLM ou Ollama sont substituables. Plutôt qu'un modèle monolithique lourd, une flotte de modèles spécialisés à la carte (<strong>développement, revue de code, ingestion, voix</strong>), extensible dans la limite de la mémoire du serveur (RAM/vRAM).</p>
+            <p data-i18n="eng.inferenceDesc">Un modèle généraliste à experts (texte et vision, llama.cpp), partagé par la discussion, les modules et les agents, la discussion gardant la priorité ; voix, images et embedding sur CPU, sans accès réseau ; vLLM ou Ollama sont substituables. Dans la cible, de petits modèles spécialisés s'y ajoutent, dans la limite de la mémoire du serveur (RAM/vRAM).</p>
           </article>
         </div>
       </div>
@@ -163,7 +163,7 @@ custom_i18n: ingenierie
     <section class="section">
       <div class="container">
         <h2 data-i18n="eng.memoryTitle">4. La Mémoire : Ingestion & RAG 5D</h2>
-        <p class="section-intro" data-i18n="eng.memoryIntro">Pour prévenir les hallucinations, l'architecture s'appuie sur un pipeline d'ingestion (chunking, embedding) et une mémoire versionnée à cinq dimensions : chaque fait retrouvé peut être relié à sa source.</p>
+        <p class="section-intro" data-i18n="eng.memoryIntro">Pour prévenir les hallucinations, l'architecture s'appuie sur un pipeline d'ingestion (chunking, embedding) et une mémoire versionnée à cinq dimensions : chaque fait retrouvé peut être relié à sa source. Elle est en reprise : service mémoire, embedding et stockage versionné en service ; ingestion et graphe à reconstruire.</p>
 
         <div class="grid-2">
           <article class="card card-tech">
@@ -179,7 +179,7 @@ custom_i18n: ingenierie
 
           <article class="card card-tech" style="display: flex; flex-direction: column; justify-content: center;">
             <h3 data-i18n="eng.memoryOrgTitle">Structuration par Projets</h3>
-            <p data-i18n="eng.memoryOrgDesc">La donnée est gérée via un système multi-utilisateurs et d'ownership. Chaque exécution est isolée par "Projet", garantissant que le contexte d'une équipe n'interfère pas de manière inopportune avec celui d'une autre. Chaque document porte un niveau de confidentialité, appliqué selon le rôle de la personne.</p>
+            <p data-i18n="eng.memoryOrgDesc">La donnée est gérée via un système multi-utilisateurs et d'ownership. Chaque exécution est isolée par "Projet", garantissant que le contexte d'une équipe n'interfère pas de manière inopportune avec celui d'une autre. Chaque document portera un niveau de confidentialité, appliqué selon le rôle de la personne (prévu).</p>
           </article>
         </div>
       </div>
@@ -198,17 +198,18 @@ custom_i18n: ingenierie
             <h3 data-i18n="eng.agentsTitle">Le Panthéon Agentique</h3>
             <p data-i18n="eng.agentsDesc">Des agents spécialisés, un domaine chacun, joints par le seul répartiteur et jamais entre eux ; droits minimaux :</p>
             <ul>
-              <li data-i18n="eng.agent1"><strong>Hephaïstos :</strong> développement assisté, exécuté dans un bac à sable sans privilège sur le nœud, pour créer de nouveaux outils.</li>
-              <li data-i18n="eng.agent2"><strong>Ouranos :</strong> En charge du déploiement et de l'exposition des outils validés.</li>
-              <li data-i18n="eng.agent3"><strong>Athena :</strong> Maintenance de la plateforme. <em>Sécurité absolue : un script externe déterministe impose systématiquement un HITL sur ses actions, indépendamment de la décision du modèle.</em></li>
-              <li data-i18n="eng.agent4"><strong>Dionysos :</strong> supervision de l'architecture et des agents, en lecture seule.</li>
+              <li data-i18n="eng.agent1"><strong>Hephaïstos (en recette) :</strong> développement assisté, exécuté dans un bac à sable sans privilège sur le nœud, pour créer de nouveaux outils.</li>
+              <li data-i18n="eng.agent2"><strong>Ouranos (prévu) :</strong> déploiement des applications, limité à leur namespace, chaque commande approuvée.</li>
+              <li data-i18n="eng.agent3"><strong>Athena (prévu) :</strong> maintenance de la plateforme. <em>Chaque commande est approuvée par un humain, après l'approbation du plan ; l'approbation est imposée par le code, indépendamment de la décision du modèle.</em></li>
+              <li data-i18n="eng.agent4"><strong>Dionysos (prévu) :</strong> supervision de l'architecture et des agents, en lecture seule : peut alerter, jamais agir.</li>
+              <li data-i18n="eng.agent5"><strong>Planificateur (prévu) :</strong> un workflow, pas un agent : pour les objectifs ouverts, il découpe le travail et le répartit entre agents, sans droit propre, par des demandes au répartiteur.</li>
             </ul>
             <p data-i18n="eng.agentsEngine">Hermes Agent sert de moteur aux agents dont le métier est une boucle libre avec des outils.</p>
           </article>
 
           <article class="card card-tech">
-            <h3 data-i18n="eng.n8nTitle">Automatisation Déterministe (n8n)</h3>
-            <p data-i18n="eng.n8nDesc">L'automatisation pure des processus de l'entreprise ne relève pas de la probabilité d'un modèle IA. L'architecture prévoit une brique déterministe stricte (n8n), déclenchée par un agent ou par le répartiteur, qui exécute des workflows immuables et codés en dur.</p>
+            <h3 data-i18n="eng.n8nTitle">Automatisation Déterministe (Temporal, n8n)</h3>
+            <p data-i18n="eng.n8nDesc">L'automatisation pure des processus de l'entreprise ne relève pas de la probabilité d'un modèle IA. Les délégations passent par des workflows durables écrits en code (Temporal), en service ; n8n est prévu pour les automatisations simples (connecteurs, notifications), hors du chemin des délégations.</p>
           </article>
         </div>
       </div>
@@ -256,7 +257,7 @@ custom_i18n: ingenierie
             <h3 data-i18n="eng.siTitle">Supervision Proactive & SOC</h3>
             <p data-i18n="eng.siDesc1">Au-delà de l'adaptation applicative permise par le RAG, l'architecture prévoit de s'interfacer avec le Système d'Information via le standard MCP, pour connecter le SOC (Security Operations Center) ou les outils de supervision existants.</p>
             <p data-i18n="eng.siDesc2">
-              Cette intégration permet une remontée d'alertes proactive et l'application de corrections automatisées. Qu'il s'agisse de développer un outil dédié ou de s'interfacer avec une API existante, chaque intégration est soumise à un audit rigoureux et à une analyse des risques propre à la situation de l'entreprise.
+              Cette intégration permet une remontée d'alertes proactive et des plans de correction, exécutés après l'approbation humaine du plan puis de chaque commande. Qu'il s'agisse de développer un outil dédié ou de s'interfacer avec une API existante, chaque intégration est soumise à un audit rigoureux et à une analyse des risques propre à la situation de l'entreprise.
             </p>
           </article>
         </div>
@@ -297,7 +298,7 @@ custom_i18n: ingenierie
               <li>
                 <span class="date" data-i18n="eng.rdmDate5">Post 18 mois</span>
                 <h4 data-i18n="eng.rdmTitle5">Amélioration Continue (Run & Build)</h4>
-                <p data-i18n="eng.rdmDesc5" style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">Ajout de nouveaux workflows, création de nouveaux "skills", et mise à jour itérative de la flotte de modèles locaux spécialisés (SLM).</p>
+                <p data-i18n="eng.rdmDesc5" style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">Ajout de nouveaux workflows, création de nouveaux "skills", et mise à jour itérative des modèles locaux (modèle généraliste et petits modèles spécialisés).</p>
               </li>
             </ul>
             <p class="section-intro" style="margin-top: 1.5rem; font-size: 0.95rem;" data-i18n="eng.roadmapLink">Où en est la plateforme : <a href="https://github.com/Kisai-DG-SLU/SophIA-platform/blob/main/docs/roadmap.md" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">feuille de route publique</a>.</p>
